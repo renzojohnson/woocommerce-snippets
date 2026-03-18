@@ -1,9 +1,45 @@
 # WooCommerce Snippets for Zed
 
 180 curated WooCommerce code snippets for [Zed](https://zed.dev).
-Every snippet expands to complete, working PHP code.
+Not static text dumps — these are **smart snippets** that use Zed's modern snippet engine to its full potential.
 
 **Author:** [Renzo Johnson](https://renzojohnson.com)
+
+## Why This Extension Is Different
+
+Most snippet packs paste dead text. This one writes code *with* you:
+
+### Choice Dropdowns — Pick from a Menu, Don't Type from Memory
+
+Type `wc:rest:endpoint` and tab to the HTTP method — a **dropdown menu** appears with `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. No typos. No docs lookup. Just pick.
+
+```
+'methods' => '${GET|POST|PUT|PATCH|DELETE}' ← dropdown menu, not a text field
+```
+
+**25 snippets** have choice dropdowns for: HTTP methods, capabilities, field types, order statuses, product types, log levels, conditional functions, and more.
+
+### Linked Placeholders — Type Once, Fills Everywhere
+
+Type `wc:checkout:gateway` — enter your textdomain once and it **auto-fills in 6 locations** across the entire payment gateway scaffold. Change it once, all 6 update instantly.
+
+```php
+// You type "my-shop" once in $4, and it fills everywhere:
+$this->title       = __( 'Pay on Delivery', 'my-shop' );    // ← auto
+$this->description = __( 'Pay when received', 'my-shop' );  // ← auto
+$this->method_title = __( 'Pay on Delivery', 'my-shop' );   // ← auto
+// ... 6 locations, one keystroke
+```
+
+**31 snippets** use linked placeholders — textdomains, callback names, slugs, class names, hook names all stay in sync.
+
+### Smart Defaults — Expand and Run Immediately
+
+Every snippet is pre-filled with the most common real-world value. Expand `wc:create:order` and the code **runs as-is** — then customize. No placeholder gibberish like `ENTER_VALUE_HERE`.
+
+### Modern WooCommerce — Not Your 2019 Snippet Pack
+
+HPOS-compatible order queries. Block Checkout fields. Store API extensions. Action Scheduler patterns. Feature flag checks. If WooCommerce shipped it in the last 2 years, there's a snippet for it.
 
 ## Install
 
@@ -17,15 +53,6 @@ Every snippet expands to complete, working PHP code.
 1. `Cmd+Shift+P` → "zed: extensions"
 2. Search "WooCommerce Snippets"
 3. Click Install
-
-## Features
-
-- **180 snippets** across 17 categories
-- **Choice dropdowns** — select HTTP methods, capabilities, field types from a menu
-- **Linked placeholders** — type once, auto-fills everywhere (textdomains, callbacks, slugs)
-- **Smart defaults** — pre-filled with the most common real-world values
-- **Modern WooCommerce** — HPOS, Block Checkout, Store API, Action Scheduler
-- **Complete patterns** — every snippet produces runnable code, not fragments
 
 ## Usage
 
@@ -312,22 +339,6 @@ wc:blocks:     → Blocks (5)
 | `wc:meta` | Order meta operations |
 | `wc:wrap:action` | Wrap in add_action |
 | `wc:wrap:filter` | Wrap in add_filter |
-
-## Advanced Features
-
-### Choice Dropdowns
-
-Some snippets present a dropdown menu of valid options. For example, type `wc:rest:endpoint` and tab to the HTTP method — you'll see a dropdown with GET, POST, PUT, PATCH, DELETE.
-
-Choice dropdowns are available in 25 snippets for: HTTP methods, capabilities, field types, order statuses, product types, log levels, conditional functions, and more.
-
-### Linked Placeholders
-
-Type once, fills everywhere. For example, `wc:checkout:gateway` lets you type a textdomain once and it fills 6 locations across the payment gateway scaffold. 31 snippets use linked placeholders.
-
-### Smart Defaults
-
-Every snippet is pre-filled with the most common real-world value so you can expand and immediately run the code, then customize as needed.
 
 ## Prefix Convention
 
