@@ -1,0 +1,2612 @@
+{
+  "WC Action: Add To Cart": {
+    "prefix": "wc:action:add_to_cart",
+    "body": [
+      "add_action( 'woocommerce_add_to_cart', function ( \\$cart_item_key, \\$product_id, \\$quantity, \\$variation_id, \\$variation, \\$cart_item_data ) {",
+      "\t${1:// Item added to cart.}",
+      "\t$0",
+      "}, 10, 6 );"
+    ],
+    "description": "After item added to cart"
+  },
+  "WC Action: After Shop Loop": {
+    "prefix": "wc:action:after_shop_loop",
+    "body": [
+      "add_action( 'woocommerce_after_shop_loop', function () {",
+      "\t${1:// After shop loop.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After product archive loop"
+  },
+  "WC Action: After Shop Loop Item": {
+    "prefix": "wc:action:after_shop_loop_item",
+    "body": [
+      "add_action( 'woocommerce_after_shop_loop_item', function () {",
+      "\tglobal \\$product;",
+      "\t${1:// After each product in loop.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After each product in loop"
+  },
+  "WC Action: After Single Product": {
+    "prefix": "wc:action:after_single_product",
+    "body": [
+      "add_action( 'woocommerce_after_single_product', function () {",
+      "\tglobal \\$product;",
+      "\t${1:// After single product display.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After single product page"
+  },
+  "WC Action: Before Calculate Totals": {
+    "prefix": "wc:action:before_calculate_totals",
+    "body": [
+      "add_action( 'woocommerce_before_calculate_totals', function ( \\$cart ) {",
+      "\tif ( is_admin() && ! defined( 'DOING_AJAX' ) ) {",
+      "\t\treturn;",
+      "\t}",
+      "\t${1:// Modify cart items before totals.}",
+      "\tforeach ( \\$cart->get_cart() as \\$cart_item ) {",
+      "\t\t${2:// \\$cart_item['data']->set_price( \\$new_price );}",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Before cart totals calculate"
+  },
+  "WC Action: Before Cart": {
+    "prefix": "wc:action:before_cart",
+    "body": [
+      "add_action( 'woocommerce_before_cart', function () {",
+      "\t${1:// Content before cart table.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Before cart page content"
+  },
+  "WC Action: Before Shop Loop": {
+    "prefix": "wc:action:before_shop_loop",
+    "body": [
+      "add_action( 'woocommerce_before_shop_loop', function () {",
+      "\t${1:// Before shop loop.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Before product archive loop"
+  },
+  "WC Action: Before Shop Loop Item": {
+    "prefix": "wc:action:before_shop_loop_item",
+    "body": [
+      "add_action( 'woocommerce_before_shop_loop_item', function () {",
+      "\tglobal \\$product;",
+      "\t${1:// Before each product in loop.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Before each product in loop"
+  },
+  "WC Action: Before Single Product": {
+    "prefix": "wc:action:before_single_product",
+    "body": [
+      "add_action( 'woocommerce_before_single_product', function () {",
+      "\tglobal \\$product;",
+      "\t${1:// Before single product display.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Before single product page"
+  },
+  "WC Action: Cart Emptied": {
+    "prefix": "wc:action:cart_emptied",
+    "body": [
+      "add_action( 'woocommerce_cart_emptied', function () {",
+      "\t${1:// Cart was emptied.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After cart is emptied"
+  },
+  "WC Action: Cart Updated": {
+    "prefix": "wc:action:cart_updated",
+    "body": [
+      "add_action( 'woocommerce_cart_updated', function () {",
+      "\t${1:// Cart was updated.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After cart quantities update"
+  },
+  "WC Action: Check Cart Items": {
+    "prefix": "wc:action:check_cart_items",
+    "body": [
+      "add_action( 'woocommerce_check_cart_items', function () {",
+      "\t${1:// Validate cart items before checkout.}",
+      "\tforeach ( WC()->cart->get_cart() as \\$cart_item_key => \\$cart_item ) {",
+      "\t\t${2:// wc_add_notice( 'Error message', 'error' );}",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Validate cart contents"
+  },
+  "WC Action: Checkout Create Order": {
+    "prefix": "wc:action:checkout_create_order",
+    "body": [
+      "add_action( 'woocommerce_checkout_create_order', function ( \\$order, \\$data ) {",
+      "\t${1:// Modify order before save.}",
+      "\t\\$order->update_meta_data( '${2:_custom_key}', ${3:sanitize_text_field( \\$data['custom_field'] )} );",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "During order creation"
+  },
+  "WC Action: Checkout Order Processed": {
+    "prefix": "wc:action:checkout_order_processed",
+    "body": [
+      "add_action( 'woocommerce_checkout_order_processed', function ( \\$order_id, \\$posted_data, \\$order ) {",
+      "\t${1:// Order created from checkout.}",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "After checkout creates order"
+  },
+  "WC Action: Checkout Process": {
+    "prefix": "wc:action:checkout_process",
+    "body": [
+      "add_action( 'woocommerce_checkout_process', function () {",
+      "\tif ( empty( \\$_POST['${1:custom_field}'] ) ) {",
+      "\t\twc_add_notice( __( '${2:Please fill in the field.}', '${3:your-textdomain}' ), 'error' );",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Validate during checkout submit"
+  },
+  "WC Action: Checkout Update Order Meta": {
+    "prefix": "wc:action:checkout_update_order_meta",
+    "body": [
+      "add_action( 'woocommerce_checkout_update_order_meta', function ( \\$order_id ) {",
+      "\tif ( ! empty( \\$_POST['${1:custom_field}'] ) ) {",
+      "\t\t\\$order = wc_get_order( \\$order_id );",
+      "\t\t\\$order->update_meta_data( '${2:_custom_key}', sanitize_text_field( wp_unslash( \\$_POST['$1'] ) ) );",
+      "\t\t\\$order->save();",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Save custom checkout data"
+  },
+  "WC Action: Init": {
+    "prefix": "wc:action:init",
+    "body": [
+      "add_action( 'woocommerce_init', function () {",
+      "\t${1:// WooCommerce is fully loaded.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Hook into WooCommerce init"
+  },
+  "WC Action: Loaded": {
+    "prefix": "wc:action:loaded",
+    "body": [
+      "add_action( 'woocommerce_loaded', function () {",
+      "\t${1:// WooCommerce classes available.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Hook after WooCommerce loads"
+  },
+  "WC Action: New Order": {
+    "prefix": "wc:action:new_order",
+    "body": [
+      "add_action( 'woocommerce_new_order', function ( \\$order_id, \\$order ) {",
+      "\t${1:// New order created.}",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "When new order is created"
+  },
+  "WC Action: Order Refunded": {
+    "prefix": "wc:action:order_refunded",
+    "body": [
+      "add_action( 'woocommerce_order_refunded', function ( \\$order_id, \\$refund_id ) {",
+      "\t\\$order  = wc_get_order( \\$order_id );",
+      "\t\\$refund = wc_get_order( \\$refund_id );",
+      "\t${1:// Order refunded.}",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "When order is refunded"
+  },
+  "WC Action: Order Status": {
+    "prefix": "wc:action:order_status",
+    "body": [
+      "add_action( 'woocommerce_order_status_${1:completed}', function ( \\$order_id, \\$order ) {",
+      "\t${2:// Order reached $1 status.}",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Specific order status transition"
+  },
+  "WC Action: Order Status Changed": {
+    "prefix": "wc:action:order_status_changed",
+    "body": [
+      "add_action( 'woocommerce_order_status_changed', function ( \\$order_id, \\$old_status, \\$new_status, \\$order ) {",
+      "\t${1:// Order status changed from \\$old_status to \\$new_status.}",
+      "\t$0",
+      "}, 10, 4 );"
+    ],
+    "description": "When order status changes"
+  },
+  "WC Action: Payment Complete": {
+    "prefix": "wc:action:payment_complete",
+    "body": [
+      "add_action( 'woocommerce_payment_complete', function ( \\$order_id ) {",
+      "\t\\$order = wc_get_order( \\$order_id );",
+      "\t${1:// Payment received.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After payment completes"
+  },
+  "WC Action: Process Product Meta": {
+    "prefix": "wc:action:process_product_meta",
+    "body": [
+      "add_action( 'woocommerce_process_product_meta', function ( \\$post_id ) {",
+      "\tif ( isset( \\$_POST['${1:_custom_field}'] ) ) {",
+      "\t\t\\$product = wc_get_product( \\$post_id );",
+      "\t\t\\$product->update_meta_data( '$1', sanitize_text_field( wp_unslash( \\$_POST['$1'] ) ) );",
+      "\t\t\\$product->save();",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Admin product save (legacy)"
+  },
+  "WC Action: Process Product Object": {
+    "prefix": "wc:action:process_product_object",
+    "body": [
+      "add_action( 'woocommerce_admin_process_product_object', function ( \\$product ) {",
+      "\tif ( isset( \\$_POST['${1:_custom_field}'] ) ) {",
+      "\t\t\\$product->update_meta_data( '$1', sanitize_text_field( wp_unslash( \\$_POST['$1'] ) ) );",
+      "\t}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Admin product save (modern)"
+  },
+  "WC Action: Register Post Type": {
+    "prefix": "wc:action:register_post_type",
+    "body": [
+      "add_action( 'woocommerce_after_register_post_type', function () {",
+      "\t${1:// Post types registered.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After WC post types register"
+  },
+  "WC Action: Register Taxonomy": {
+    "prefix": "wc:action:register_taxonomy",
+    "body": [
+      "add_action( 'woocommerce_after_register_taxonomy', function () {",
+      "\t${1:// Taxonomies registered.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After WC taxonomies register"
+  },
+  "WC Action: Single Product Summary": {
+    "prefix": "wc:action:single_product_summary",
+    "body": [
+      "add_action( 'woocommerce_single_product_summary', function () {",
+      "\tglobal \\$product;",
+      "\t${1:// Custom content in product summary.}",
+      "\t$0",
+      "}, ${2:25} );"
+    ],
+    "description": "Single product summary area"
+  },
+  "WC Action: Thankyou": {
+    "prefix": "wc:action:thankyou",
+    "body": [
+      "add_action( 'woocommerce_thankyou', function ( \\$order_id ) {",
+      "\t\\$order = wc_get_order( \\$order_id );",
+      "\tif ( ! \\$order ) {",
+      "\t\treturn;",
+      "\t}",
+      "\t${1:// Custom thank you page content.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Thank you page content"
+  },
+  "WC Action: Update Options": {
+    "prefix": "wc:action:update_options",
+    "body": [
+      "add_action( 'woocommerce_update_options', function () {",
+      "\t${1:// WooCommerce settings were saved.}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "After WC settings saved"
+  },
+  "WC Admin: Bulk Action": {
+    "prefix": "wc:admin:bulk_action",
+    "body": [
+      "add_filter( 'bulk_actions-edit-shop_order', function ( \\$bulk_actions ) {",
+      "\t\\$bulk_actions['${1:custom_action}'] = __( '${2:Custom Bulk Action}', '${3:your-textdomain}' );",
+      "\treturn \\$bulk_actions;",
+      "} );",
+      "",
+      "add_filter( 'handle_bulk_actions-edit-shop_order', function ( \\$redirect_to, \\$action, \\$order_ids ) {",
+      "\tif ( '$1' !== \\$action ) {",
+      "\t\treturn \\$redirect_to;",
+      "\t}",
+      "\tforeach ( \\$order_ids as \\$order_id ) {",
+      "\t\t\\$order = wc_get_order( \\$order_id );",
+      "\t\t${4:// Process order.}",
+      "\t}",
+      "\treturn add_query_arg( '$1_done', count( \\$order_ids ), \\$redirect_to );",
+      "}, 10, 3 );",
+      "$0"
+    ],
+    "description": "Orders bulk action"
+  },
+  "WC Admin: Column": {
+    "prefix": "wc:admin:column",
+    "body": [
+      "add_filter( 'manage_edit-shop_order_columns', function ( \\$columns ) {",
+      "\t\\$columns['${1:custom_column}'] = __( '${2:Custom}', '${3:your-textdomain}' );",
+      "\treturn \\$columns;",
+      "} );",
+      "",
+      "add_action( 'manage_shop_order_posts_custom_column', function ( \\$column, \\$post_id ) {",
+      "\tif ( '$1' === \\$column ) {",
+      "\t\t\\$order = wc_get_order( \\$post_id );",
+      "\t\techo esc_html( \\$order->get_meta( '${4:_custom_key}' ) );",
+      "\t}",
+      "}, 10, 2 );",
+      "$0"
+    ],
+    "description": "Custom orders list column"
+  },
+  "WC Admin: Notice": {
+    "prefix": "wc:admin:notice",
+    "body": [
+      "add_action( 'admin_notices', function () {",
+      "\tif ( ! current_user_can( 'manage_woocommerce' ) ) {",
+      "\t\treturn;",
+      "\t}",
+      "\t?>",
+      "\t<div class=\"notice notice-${1:info} is-dismissible\">",
+      "\t\t<p><?php esc_html_e( '${2:Your admin notice message.}', '${3:your-textdomain}' ); ?></p>",
+      "\t</div>",
+      "\t<?php",
+      "} );",
+      "$0"
+    ],
+    "description": "WC-style admin notice"
+  },
+  "WC Admin: Order Meta Box": {
+    "prefix": "wc:admin:order_meta_box",
+    "body": [
+      "add_action( 'add_meta_boxes', function () {",
+      "\t\\$screen = class_exists( '\\\\Automattic\\\\WooCommerce\\\\Internal\\\\DataStores\\\\Orders\\\\CustomOrdersTableController' )",
+      "\t\t? wc_get_page_screen_id( 'shop-order' )",
+      "\t\t: 'shop_order';",
+      "\tadd_meta_box(",
+      "\t\t'${1:custom_meta_box}',",
+      "\t\t__( '${2:Custom Data}', '${3:your-textdomain}' ),",
+      "\t\tfunction ( \\$post_or_order ) {",
+      "\t\t\t\\$order = ( \\$post_or_order instanceof WP_Post )",
+      "\t\t\t\t? wc_get_order( \\$post_or_order->ID )",
+      "\t\t\t\t: \\$post_or_order;",
+      "\t\t\t${4:// Render meta box content.}",
+      "\t\t\techo esc_html( \\$order->get_meta( '${5:_custom_key}' ) );",
+      "\t\t},",
+      "\t\t\\$screen,",
+      "\t\t'side',",
+      "\t\t'high'",
+      "\t);",
+      "} );",
+      "$0"
+    ],
+    "description": "Order edit meta box"
+  },
+  "WC Admin: Product Panel": {
+    "prefix": "wc:admin:product_panel",
+    "body": [
+      "add_action( 'woocommerce_product_options_general_product_data', function () {",
+      "\twoocommerce_wp_text_input( array(",
+      "\t\t'id'          => '${1:_custom_field}',",
+      "\t\t'label'       => __( '${2:Custom Field}', '${3:your-textdomain}' ),",
+      "\t\t'description' => __( '${4:Enter a custom value.}', '$3' ),",
+      "\t\t'desc_tip'    => true,",
+      "\t\t'type'        => '${5:text}',",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "Product options panel fields"
+  },
+  "WC Admin: Product Tab": {
+    "prefix": "wc:admin:product_tab",
+    "body": [
+      "add_filter( 'woocommerce_product_data_tabs', function ( \\$tabs ) {",
+      "\t\\$tabs['${1:custom_tab}'] = array(",
+      "\t\t'label'    => __( '${2:Custom}', '${3:your-textdomain}' ),",
+      "\t\t'target'   => '$1_product_data',",
+      "\t\t'class'    => array(),",
+      "\t\t'priority' => ${4:70},",
+      "\t);",
+      "\treturn \\$tabs;",
+      "} );",
+      "",
+      "add_action( 'woocommerce_product_data_panels', function () {",
+      "\techo '<div id=\"$1_product_data\" class=\"panel woocommerce_options_panel hidden\">';",
+      "\twoocommerce_wp_text_input( array(",
+      "\t\t'id'    => '${5:_custom_field}',",
+      "\t\t'label' => __( '${6:Custom Field}', '$3' ),",
+      "\t) );",
+      "\techo '</div>';",
+      "} );",
+      "$0"
+    ],
+    "description": "Custom product data tab"
+  },
+  "WC Admin: Settings Field": {
+    "prefix": "wc:admin:settings_field",
+    "body": [
+      "add_filter( 'woocommerce_get_settings_${1:products}', function ( \\$settings ) {",
+      "\t\\$settings[] = array(",
+      "\t\t'title'    => __( '${2:Custom Option}', '${3:your-textdomain}' ),",
+      "\t\t'desc'     => __( '${4:Description of this option.}', '$3' ),",
+      "\t\t'id'       => '${5:custom_option_key}',",
+      "\t\t'type'     => '${6|text,textarea,number,select,checkbox,multiselect,password|}', // text, textarea, checkbox, select, multiselect",
+      "\t\t'default'  => '${7:}',",
+      "\t\t'desc_tip' => true,",
+      "\t);",
+      "\treturn \\$settings;",
+      "} );",
+      "$0"
+    ],
+    "description": "Add WC settings field"
+  },
+  "WC Admin: Settings Page": {
+    "prefix": "wc:admin:settings_page",
+    "body": [
+      "class ${1:WC_Settings_Custom} extends WC_Settings_Page {",
+      "",
+      "\tpublic function __construct() {",
+      "\t\t\\$this->id    = '${2:custom}';",
+      "\t\t\\$this->label = __( '${3:Custom Settings}', '${4:your-textdomain}' );",
+      "\t\tparent::__construct();",
+      "\t}",
+      "",
+      "\tpublic function get_sections() {",
+      "\t\t\\$sections = array(",
+      "\t\t\t''         => __( 'General', '$4' ),",
+      "\t\t\t'${5:advanced}' => __( 'Advanced', '$4' ),",
+      "\t\t);",
+      "\t\treturn apply_filters( 'woocommerce_get_sections_' . \\$this->id, \\$sections );",
+      "\t}",
+      "",
+      "\tpublic function get_settings_for_default_section() {",
+      "\t\treturn array(",
+      "\t\t\tarray(",
+      "\t\t\t\t'title' => __( '$3', '$4' ),",
+      "\t\t\t\t'type'  => 'title',",
+      "\t\t\t\t'id'    => '$2_options',",
+      "\t\t\t),",
+      "\t\t\tarray(",
+      "\t\t\t\t'title'   => __( '${6:Enable Feature}', '$4' ),",
+      "\t\t\t\t'type'    => 'checkbox',",
+      "\t\t\t\t'id'      => '$2_enabled',",
+      "\t\t\t\t'default' => 'no',",
+      "\t\t\t),",
+      "\t\t\tarray( 'type' => 'sectionend', 'id' => '$2_options' ),",
+      "\t\t);",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "WC settings page scaffold"
+  },
+  "WC AJAX": {
+    "prefix": "wc:ajax",
+    "body": [
+      "add_action('wp_ajax_${1:my_action}', '${2:handle_$1}');",
+      "add_action('wp_ajax_nopriv_$1', '$2');",
+      "",
+      "function $2() {",
+      "\tcheck_ajax_referer('${3:nonce_action}', 'nonce');",
+      "\t$0",
+      "\twp_send_json_success();",
+      "}"
+    ],
+    "description": "AJAX endpoint scaffold (linked: action name + handler)"
+  },
+  "WC Blocks: Checkout Field": {
+    "prefix": "wc:blocks:checkout_field",
+    "body": [
+      "add_action( 'woocommerce_blocks_loaded', function () {",
+      "\twoocommerce_register_additional_checkout_field( array(",
+      "\t\t'id'       => '${1:namespace/custom-field}',",
+      "\t\t'label'    => __( '${2:Custom Field}', '${3:your-textdomain}' ),",
+      "\t\t'location' => '${4|order,contact,address|}', // order, contact, address",
+      "\t\t'type'     => '${5:text}', // text, select, checkbox",
+      "\t\t'required' => ${6:true},",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "Block checkout custom field"
+  },
+  "WC Blocks: Extend": {
+    "prefix": "wc:blocks:extend",
+    "body": [
+      "use Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\CartSchema;",
+      "",
+      "add_action( 'woocommerce_blocks_loaded', function () {",
+      "\twoocommerce_store_api_register_endpoint_data( array(",
+      "\t\t'endpoint'        => CartSchema::IDENTIFIER,",
+      "\t\t'namespace'       => '${1:custom-extension}',",
+      "\t\t'data_callback'   => function () {",
+      "\t\t\treturn array(",
+      "\t\t\t\t'${2:custom_key}' => ${3:'custom_value'},",
+      "\t\t\t);",
+      "\t\t},",
+      "\t\t'schema_callback' => function () {",
+      "\t\t\treturn array(",
+      "\t\t\t\t'$2' => array(",
+      "\t\t\t\t\t'description' => '${4:Custom data.}',",
+      "\t\t\t\t\t'type'        => 'string',",
+      "\t\t\t\t\t'readonly'    => true,",
+      "\t\t\t\t),",
+      "\t\t\t);",
+      "\t\t},",
+      "\t\t'schema_type'     => ARRAY_A,",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "Extend Store API schema"
+  },
+  "WC Blocks: Inner Block": {
+    "prefix": "wc:blocks:inner_block",
+    "body": [
+      "use Automattic\\WooCommerce\\Blocks\\Integrations\\IntegrationInterface;",
+      "",
+      "class ${1:Custom_Checkout_Block} implements IntegrationInterface {",
+      "",
+      "\tpublic function get_name() {",
+      "\t\treturn '${2:custom-block}';",
+      "\t}",
+      "",
+      "\tpublic function initialize() {",
+      "\t\t\\$this->register_block_frontend_scripts();",
+      "\t}",
+      "",
+      "\tpublic function get_script_handles() {",
+      "\t\treturn array( '$2-frontend' );",
+      "\t}",
+      "",
+      "\tpublic function get_editor_script_handles() {",
+      "\t\treturn array( '$2-editor' );",
+      "\t}",
+      "",
+      "\tpublic function get_script_data() {",
+      "\t\treturn array(",
+      "\t\t\t'${3:option}' => get_option( '${4:custom_option}' ),",
+      "\t\t);",
+      "\t}",
+      "",
+      "\tprivate function register_block_frontend_scripts() {",
+      "\t\twp_register_script(",
+      "\t\t\t'$2-frontend',",
+      "\t\t\tplugin_dir_url( __FILE__ ) . 'build/frontend.js',",
+      "\t\t\tarray(),",
+      "\t\t\t'${5:1.0.0}',",
+      "\t\t\ttrue",
+      "\t\t);",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Register checkout inner block"
+  },
+  "WC Blocks: Integration": {
+    "prefix": "wc:blocks:integration",
+    "body": [
+      "add_action( 'woocommerce_blocks_checkout_block_registration', function ( \\$integration_registry ) {",
+      "\t\\$integration_registry->register( new ${1:Custom_Checkout_Block}() );",
+      "} );",
+      "$0"
+    ],
+    "description": "Register block integration"
+  },
+  "WC Blocks: Store Api": {
+    "prefix": "wc:blocks:store_api",
+    "body": [
+      "use Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\AbstractSchema;",
+      "",
+      "add_action( 'woocommerce_blocks_loaded', function () {",
+      "\twoocommerce_store_api_register_endpoint_data( array(",
+      "\t\t'endpoint'        => ${1:CheckoutSchema::IDENTIFIER},",
+      "\t\t'namespace'       => '${2:custom-extension}',",
+      "\t\t'data_callback'   => function () {",
+      "\t\t\treturn array( '${3:key}' => '${4:value}' );",
+      "\t\t},",
+      "\t\t'schema_callback' => function () {",
+      "\t\t\treturn array(",
+      "\t\t\t\t'$3' => array(",
+      "\t\t\t\t\t'type'        => 'string',",
+      "\t\t\t\t\t'description' => '${5:Description.}',",
+      "\t\t\t\t),",
+      "\t\t\t);",
+      "\t\t},",
+      "\t\t'schema_type'     => ARRAY_A,",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "Custom Store API endpoint"
+  },
+  "WC Security: Check": {
+    "prefix": "wc:cap:check",
+    "body": [
+      "if ( ! current_user_can( '${1|manage_options,manage_woocommerce,edit_products,edit_shop_orders,view_woocommerce_reports|}' ) ) {",
+      "\twp_die( esc_html__( '${2:You do not have permission.}', '${3:your-textdomain}' ) );",
+      "}",
+      "$0"
+    ],
+    "description": "WooCommerce capability check"
+  },
+  "WC Cart: Add": {
+    "prefix": "wc:cart:add",
+    "body": [
+      "WC()->cart->add_to_cart(",
+      "\t${1:product_id},",
+      "\t${2:1},        // quantity",
+      "\t${3:0},        // variation_id",
+      "\t array(),   // variation attributes",
+      "\tarray(      // cart_item_data",
+      "\t\t'${4:custom_key}' => '${5:custom_value}',",
+      "\t)",
+      ");",
+      "$0"
+    ],
+    "description": "Add item to cart"
+  },
+  "WC Cart: Coupon": {
+    "prefix": "wc:cart:coupon",
+    "body": [
+      "\\$result = WC()->cart->apply_coupon( '${1:COUPON_CODE}' );",
+      "if ( \\$result ) {",
+      "\t${2:// Coupon applied.}",
+      "}",
+      "$0"
+    ],
+    "description": "Apply coupon to cart"
+  },
+  "WC Cart: Empty": {
+    "prefix": "wc:cart:empty",
+    "body": [
+      "WC()->cart->empty_cart();",
+      "$0"
+    ],
+    "description": "Empty the cart"
+  },
+  "WC Cart: Fee": {
+    "prefix": "wc:cart:fee",
+    "body": [
+      "add_action( 'woocommerce_cart_calculate_fees', function ( \\$cart ) {",
+      "\tif ( is_admin() && ! defined( 'DOING_AJAX' ) ) {",
+      "\t\treturn;",
+      "\t}",
+      "\t\\$cart->add_fee(",
+      "\t\t__( '${1:Custom Fee}', '${2:your-textdomain}' ),",
+      "\t\t${3:5.00},",
+      "\t\t${4:true} // taxable",
+      "\t);",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Add custom fee to cart"
+  },
+  "WC Cart: Items": {
+    "prefix": "wc:cart:items",
+    "body": [
+      "foreach ( WC()->cart->get_cart() as \\$cart_item_key => \\$cart_item ) {",
+      "\t\\$product    = \\$cart_item['data'];",
+      "\t\\$product_id = \\$cart_item['product_id'];",
+      "\t\\$quantity   = \\$cart_item['quantity'];",
+      "\t\\$total      = \\$cart_item['line_total'];",
+      "\t${1:// Process cart item.}",
+      "}",
+      "$0"
+    ],
+    "description": "Loop through cart items"
+  },
+  "WC Cart: Session": {
+    "prefix": "wc:cart:session",
+    "body": [
+      "// Set session data.",
+      "WC()->session->set( '${1:custom_key}', ${2:'custom_value'} );",
+      "",
+      "// Get session data.",
+      "\\$value = WC()->session->get( '$1', ${3:''} );",
+      "$0"
+    ],
+    "description": "Get/set cart session data"
+  },
+  "WC Cart: Shipping": {
+    "prefix": "wc:cart:shipping",
+    "body": [
+      "\\$chosen_methods = WC()->session->get( 'chosen_shipping_methods' );",
+      "\\$chosen_method  = ! empty( \\$chosen_methods ) ? \\$chosen_methods[0] : '';",
+      "$0"
+    ],
+    "description": "Get chosen shipping method"
+  },
+  "WC Cart: Total": {
+    "prefix": "wc:cart:total",
+    "body": [
+      "\\$cart_total    = WC()->cart->get_cart_contents_total();",
+      "\\$cart_subtotal = WC()->cart->get_subtotal();",
+      "\\$cart_tax      = WC()->cart->get_cart_contents_tax();",
+      "\\$cart_count    = WC()->cart->get_cart_contents_count();",
+      "\\$shipping      = WC()->cart->get_shipping_total();",
+      "$0"
+    ],
+    "description": "Get cart totals"
+  },
+  "WC Checkout: Field": {
+    "prefix": "wc:checkout:field",
+    "body": [
+      "add_filter( 'woocommerce_checkout_fields', function ( \\$fields ) {",
+      "\t\\$fields['${1:billing}']['${2:billing_custom_field}'] = array(",
+      "\t\t'type'        => '${3|text,textarea,select,checkbox,radio,email,tel,number|}',",
+      "\t\t'label'       => __( '${4:Custom Field}', '${5:your-textdomain}' ),",
+      "\t\t'placeholder' => __( '${6:Enter value}', '$5' ),",
+      "\t\t'required'    => ${7:true},",
+      "\t\t'class'       => array( 'form-row-wide' ),",
+      "\t\t'priority'    => ${8:120},",
+      "\t);",
+      "\treturn \\$fields;",
+      "} );",
+      "$0"
+    ],
+    "description": "Add custom checkout field"
+  },
+  "WC Checkout: Gateway": {
+    "prefix": "wc:checkout:gateway",
+    "body": [
+      "class ${1:WC_Gateway_Custom} extends WC_Payment_Gateway {",
+      "",
+      "\tpublic function __construct() {",
+      "\t\t\\$this->id                 = '${2:custom_gateway}';",
+      "\t\t\\$this->method_title       = __( '${3:Custom Gateway}', '${4:your-textdomain}' );",
+      "\t\t\\$this->method_description = __( '${5:Custom payment gateway.}', '$4' );",
+      "\t\t\\$this->has_fields         = ${6|false,true|};",
+      "\t\t\\$this->supports           = array( 'products' );",
+      "",
+      "\t\t\\$this->init_form_fields();",
+      "\t\t\\$this->init_settings();",
+      "\t\t\\$this->title   = \\$this->get_option( 'title' );",
+      "\t\t\\$this->enabled = \\$this->get_option( 'enabled' );",
+      "",
+      "\t\tadd_action( 'woocommerce_update_options_payment_gateways_' . \\$this->id, array( \\$this, 'process_admin_options' ) );",
+      "\t}",
+      "",
+      "\tpublic function init_form_fields() {",
+      "\t\t\\$this->form_fields = array(",
+      "\t\t\t'enabled' => array(",
+      "\t\t\t\t'title'   => __( 'Enable/Disable', '$4' ),",
+      "\t\t\t\t'type'    => 'checkbox',",
+      "\t\t\t\t'label'   => __( 'Enable $3', '$4' ),",
+      "\t\t\t\t'default' => 'no',",
+      "\t\t\t),",
+      "\t\t\t'title' => array(",
+      "\t\t\t\t'title'   => __( 'Title', '$4' ),",
+      "\t\t\t\t'type'    => 'text',",
+      "\t\t\t\t'default' => __( '$3', '$4' ),",
+      "\t\t\t),",
+      "\t\t);",
+      "\t}",
+      "",
+      "\tpublic function process_payment( \\$order_id ) {",
+      "\t\t\\$order = wc_get_order( \\$order_id );",
+      "\t\t\\$order->payment_complete();",
+      "\t\tWC()->cart->empty_cart();",
+      "\t\treturn array(",
+      "\t\t\t'result'   => 'success',",
+      "\t\t\t'redirect' => \\$this->get_return_url( \\$order ),",
+      "\t\t);",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Payment gateway scaffold"
+  },
+  "WC Checkout: Order Review": {
+    "prefix": "wc:checkout:order_review",
+    "body": [
+      "add_action( 'woocommerce_review_order_before_submit', function () {",
+      "\t${1:echo '<p class=\"custom-notice\">Custom content before Place Order button.</p>';}",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Modify order review"
+  },
+  "WC Checkout: Redirect": {
+    "prefix": "wc:checkout:redirect",
+    "body": [
+      "add_action( 'woocommerce_thankyou', function ( \\$order_id ) {",
+      "\t\\$order = wc_get_order( \\$order_id );",
+      "\tif ( ! \\$order || \\$order->has_status( 'failed' ) ) {",
+      "\t\treturn;",
+      "\t}",
+      "\twp_safe_redirect( '${1:https://example.com/custom-thank-you/}' );",
+      "\texit;",
+      "} );",
+      "$0"
+    ],
+    "description": "Custom thank you redirect"
+  },
+  "WC Checkout: Remove Field": {
+    "prefix": "wc:checkout:remove_field",
+    "body": [
+      "add_filter( 'woocommerce_checkout_fields', function ( \\$fields ) {",
+      "\tunset( \\$fields['${1|billing,shipping,order|}']['${2:billing_company}'] );",
+      "\treturn \\$fields;",
+      "} );",
+      "$0"
+    ],
+    "description": "Remove checkout field"
+  },
+  "WC Checkout: Reorder": {
+    "prefix": "wc:checkout:reorder",
+    "body": [
+      "add_filter( 'woocommerce_checkout_fields', function ( \\$fields ) {",
+      "\t\\$fields['${1:billing}']['${2:billing_email}']['priority'] = ${3:5};",
+      "\t\\$fields['$1']['${4:billing_phone}']['priority']         = ${5:10};",
+      "\treturn \\$fields;",
+      "} );",
+      "$0"
+    ],
+    "description": "Reorder checkout fields"
+  },
+  "WC Checkout: Save": {
+    "prefix": "wc:checkout:save",
+    "body": [
+      "add_action( 'woocommerce_checkout_update_order_meta', function ( \\$order_id ) {",
+      "\tif ( ! empty( \\$_POST['${1:billing_custom_field}'] ) ) {",
+      "\t\t\\$order = wc_get_order( \\$order_id );",
+      "\t\t\\$order->update_meta_data(",
+      "\t\t\t'${2:_custom_field}',",
+      "\t\t\tsanitize_text_field( wp_unslash( \\$_POST['$1'] ) )",
+      "\t\t);",
+      "\t\t\\$order->save();",
+      "\t}",
+      "} );",
+      "$0"
+    ],
+    "description": "Save checkout field to order"
+  },
+  "WC Checkout: Validate": {
+    "prefix": "wc:checkout:validate",
+    "body": [
+      "add_action( 'woocommerce_checkout_process', function () {",
+      "\tif ( empty( \\$_POST['${1:billing_custom_field}'] ) ) {",
+      "\t\twc_add_notice(",
+      "\t\t\t__( '${2:Please enter the custom field.}', '${3:your-textdomain}' ),",
+      "\t\t\t'error'",
+      "\t\t);",
+      "\t}",
+      "} );",
+      "$0"
+    ],
+    "description": "Validate checkout field"
+  },
+  "WC CRUD: Create": {
+    "prefix": "wc:coupon:create",
+    "body": [
+      "\\$coupon = new WC_Coupon();",
+      "\\$coupon->set_code( '${1:DISCOUNT10}' );",
+      "\\$coupon->set_discount_type( '${2|percent,fixed_cart,fixed_product|}' ); // percent, fixed_cart, fixed_product",
+      "\\$coupon->set_amount( ${3:10} );",
+      "\\$coupon->set_usage_limit( ${4:100} );",
+      "\\$coupon->set_date_expires( '${5:2026-12-31}' );",
+      "\\$coupon->save();",
+      "$0"
+    ],
+    "description": "Create coupon programmatically"
+  },
+  "WC CRUD: Order": {
+    "prefix": "wc:create:order",
+    "body": [
+      "\\$order = wc_create_order( array(",
+      "\t'customer_id' => ${1:0},",
+      "\t'status'      => '${2|pending,processing,on-hold,completed,cancelled,refunded,failed|}',",
+      ") );",
+      "\\$product = wc_get_product( ${3:product_id} );",
+      "\\$order->add_product( \\$product, ${4:1} );",
+      "\\$order->set_address( array(",
+      "\t'first_name' => '${5:John}',",
+      "\t'last_name'  => '${6:Doe}',",
+      "\t'email'      => '${7:john@example.com}',",
+      "), 'billing' );",
+      "\\$order->calculate_totals();",
+      "\\$order->save();",
+      "$0"
+    ],
+    "description": "Create order programmatically"
+  },
+  "WC CRUD: Product": {
+    "prefix": "wc:create:product",
+    "body": [
+      "\\$product = new WC_Product_Simple();",
+      "\\$product->set_name( '${1:Product Name}' );",
+      "\\$product->set_regular_price( '${2:29.99}' );",
+      "\\$product->set_description( '${3:Product description.}' );",
+      "\\$product->set_short_description( '${4:Short description.}' );",
+      "\\$product->set_sku( '${5:SKU-001}' );",
+      "\\$product->set_manage_stock( true );",
+      "\\$product->set_stock_quantity( ${6:100} );",
+      "\\$product->set_status( 'publish' );",
+      "\\$product->save();",
+      "$0"
+    ],
+    "description": "Create simple product"
+  },
+  "WC Cron": {
+    "prefix": "wc:cron",
+    "body": [
+      "// Schedule",
+      "if (!as_next_scheduled_action('${1:custom_cron_action}')) {",
+      "\tas_schedule_recurring_action(time(), ${2|DAY_IN_SECONDS,HOUR_IN_SECONDS,WEEK_IN_SECONDS|}, '$1', array(), '${3:custom-group}');",
+      "}",
+      "",
+      "// Handler",
+      "add_action('$1', function() {",
+      "\t$0",
+      "});"
+    ],
+    "description": "WP-Cron with Action Scheduler (choice: interval, linked: hook)"
+  },
+  "WC Email: Class": {
+    "prefix": "wc:email:class",
+    "body": [
+      "class ${1:WC_Email_Custom} extends WC_Email {",
+      "",
+      "\tpublic function __construct() {",
+      "\t\t\\$this->id             = '${2:custom_email}';",
+      "\t\t\\$this->title          = __( '${3:Custom Email}', '${4:your-textdomain}' );",
+      "\t\t\\$this->description    = __( '${5:Sent when a custom event occurs.}', '$4' );",
+      "\t\t\\$this->heading        = __( '${6:Custom Email Heading}', '$4' );",
+      "\t\t\\$this->subject        = __( '${7:Custom Email Subject}', '$4' );",
+      "\t\t\\$this->template_html  = 'emails/$2.php';",
+      "\t\t\\$this->template_plain = 'emails/plain/$2.php';",
+      "\t\t\\$this->customer_email = true;",
+      "",
+      "\t\tadd_action( '${8:custom_trigger_hook}', array( \\$this, 'trigger' ), 10, 1 );",
+      "",
+      "\t\tparent::__construct();",
+      "\t}",
+      "",
+      "\tpublic function trigger( \\$order_id ) {",
+      "\t\t\\$this->setup_locale();",
+      "\t\t\\$order = wc_get_order( \\$order_id );",
+      "\t\tif ( \\$order ) {",
+      "\t\t\t\\$this->object    = \\$order;",
+      "\t\t\t\\$this->recipient = \\$order->get_billing_email();",
+      "\t\t\t\\$this->send(",
+      "\t\t\t\t\\$this->get_recipient(),",
+      "\t\t\t\t\\$this->get_subject(),",
+      "\t\t\t\t\\$this->get_content(),",
+      "\t\t\t\t\\$this->get_headers(),",
+      "\t\t\t\t\\$this->get_attachments()",
+      "\t\t\t);",
+      "\t\t}",
+      "\t\t\\$this->restore_locale();",
+      "\t}",
+      "",
+      "\tpublic function get_content_html() {",
+      "\t\treturn wc_get_template_html(",
+      "\t\t\t\\$this->template_html,",
+      "\t\t\tarray(",
+      "\t\t\t\t'order'         => \\$this->object,",
+      "\t\t\t\t'email_heading' => \\$this->get_heading(),",
+      "\t\t\t\t'email'         => \\$this,",
+      "\t\t\t)",
+      "\t\t);",
+      "\t}",
+      "",
+      "\tpublic function get_content_plain() {",
+      "\t\treturn wc_get_template_html(",
+      "\t\t\t\\$this->template_plain,",
+      "\t\t\tarray(",
+      "\t\t\t\t'order'         => \\$this->object,",
+      "\t\t\t\t'email_heading' => \\$this->get_heading(),",
+      "\t\t\t\t'email'         => \\$this,",
+      "\t\t\t)",
+      "\t\t);",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Custom email class scaffold"
+  },
+  "WC Email: Content": {
+    "prefix": "wc:email:content",
+    "body": [
+      "public function get_content_html() {",
+      "\treturn wc_get_template_html(",
+      "\t\t\\$this->template_html,",
+      "\t\tarray(",
+      "\t\t\t'order'              => \\$this->object,",
+      "\t\t\t'email_heading'      => \\$this->get_heading(),",
+      "\t\t\t'additional_content' => \\$this->get_additional_content(),",
+      "\t\t\t'sent_to_admin'      => ${1:false},",
+      "\t\t\t'plain_text'         => false,",
+      "\t\t\t'email'              => \\$this,",
+      "\t\t)",
+      "\t);",
+      "}",
+      "$0"
+    ],
+    "description": "Email body with template"
+  },
+  "WC Email: Register": {
+    "prefix": "wc:email:register",
+    "body": [
+      "add_filter( 'woocommerce_email_classes', function ( \\$emails ) {",
+      "\t\\$emails['${1:WC_Email_Custom}'] = new $1();",
+      "\treturn \\$emails;",
+      "} );",
+      "$0"
+    ],
+    "description": "Register email with WC"
+  },
+  "WC Email: Template": {
+    "prefix": "wc:email:template",
+    "body": [
+      "add_filter( 'woocommerce_locate_template', function ( \\$template, \\$template_name, \\$template_path ) {",
+      "\tif ( 'emails/${1:customer-completed-order.php}' === \\$template_name ) {",
+      "\t\t\\$template = plugin_dir_path( __FILE__ ) . 'templates/emails/$1';",
+      "\t}",
+      "\treturn \\$template;",
+      "}, 10, 3 );",
+      "$0"
+    ],
+    "description": "Override email template"
+  },
+  "WC Email: Trigger": {
+    "prefix": "wc:email:trigger",
+    "body": [
+      "do_action( '${1:custom_trigger_hook}', \\$order->get_id() );",
+      "$0"
+    ],
+    "description": "Trigger WC email"
+  },
+  "WC Feature": {
+    "prefix": "wc:feature",
+    "body": [
+      "if (\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil::feature_is_enabled('${1|custom_order_tables,cart_checkout_blocks,product_block_editor,marketplace|}')) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "WooCommerce feature flag check (choice of features)"
+  },
+  "WC Filter: Add To Cart Text": {
+    "prefix": "wc:filter:add_to_cart_text",
+    "body": [
+      "add_filter( 'woocommerce_product_add_to_cart_text', function ( \\$text, \\$product ) {",
+      "\treturn __( '${1:Buy Now}', '${2:your-textdomain}' );",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Change add to cart button text"
+  },
+  "WC Filter: Add To Cart Url": {
+    "prefix": "wc:filter:add_to_cart_url",
+    "body": [
+      "add_filter( 'woocommerce_product_add_to_cart_url', function ( \\$url, \\$product ) {",
+      "\t${1:// Modify add to cart URL.}",
+      "\treturn \\$url;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Change add to cart URL"
+  },
+  "WC Filter: Add To Cart Validation": {
+    "prefix": "wc:filter:add_to_cart_validation",
+    "body": [
+      "add_filter( 'woocommerce_add_to_cart_validation', function ( \\$passed, \\$product_id, \\$quantity ) {",
+      "\t${1:// Return false to prevent add to cart.}",
+      "\tif ( ${2:false} ) {",
+      "\t\twc_add_notice( __( '${3:Cannot add this item.}', '${4:your-textdomain}' ), 'error' );",
+      "\t\treturn false;",
+      "\t}",
+      "\treturn \\$passed;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Validate add to cart"
+  },
+  "WC Filter: Available Gateways": {
+    "prefix": "wc:filter:available_gateways",
+    "body": [
+      "add_filter( 'woocommerce_available_payment_gateways', function ( \\$gateways ) {",
+      "\t${1:// Remove or modify payment gateways.}",
+      "\tif ( ${2:is_checkout()} ) {",
+      "\t\tunset( \\$gateways['${3:paypal}'] );",
+      "\t}",
+      "\treturn \\$gateways;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Filter payment gateways"
+  },
+  "WC Filter: Billing Fields": {
+    "prefix": "wc:filter:billing_fields",
+    "body": [
+      "add_filter( 'woocommerce_billing_fields', function ( \\$fields ) {",
+      "\t${1:// Modify billing fields.}",
+      "\treturn \\$fields;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Modify billing fields"
+  },
+  "WC Filter: Calculated Total": {
+    "prefix": "wc:filter:calculated_total",
+    "body": [
+      "add_filter( 'woocommerce_calculated_total', function ( \\$total, \\$cart ) {",
+      "\t${1:// Modify final cart total.}",
+      "\treturn \\$total;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify cart calculated total"
+  },
+  "WC Filter: Cart Item Name": {
+    "prefix": "wc:filter:cart_item_name",
+    "body": [
+      "add_filter( 'woocommerce_cart_item_name', function ( \\$name, \\$cart_item, \\$cart_item_key ) {",
+      "\t${1:// Modify product name in cart.}",
+      "\treturn \\$name;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify cart item name"
+  },
+  "WC Filter: Cart Item Price": {
+    "prefix": "wc:filter:cart_item_price",
+    "body": [
+      "add_filter( 'woocommerce_cart_item_price', function ( \\$price, \\$cart_item, \\$cart_item_key ) {",
+      "\t${1:// Modify cart item price.}",
+      "\treturn \\$price;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify cart item price display"
+  },
+  "WC Filter: Cart Item Quantity": {
+    "prefix": "wc:filter:cart_item_quantity",
+    "body": [
+      "add_filter( 'woocommerce_cart_item_quantity', function ( \\$product_quantity, \\$cart_item_key, \\$cart_item ) {",
+      "\t${1:// Modify quantity input HTML.}",
+      "\treturn \\$product_quantity;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify cart quantity input"
+  },
+  "WC Filter: Cart Item Thumbnail": {
+    "prefix": "wc:filter:cart_item_thumbnail",
+    "body": [
+      "add_filter( 'woocommerce_cart_item_thumbnail', function ( \\$thumbnail, \\$cart_item, \\$cart_item_key ) {",
+      "\t${1:// Modify cart thumbnail.}",
+      "\treturn \\$thumbnail;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify cart item thumbnail"
+  },
+  "WC Filter: Checkout Fields": {
+    "prefix": "wc:filter:checkout_fields",
+    "body": [
+      "add_filter( 'woocommerce_checkout_fields', function ( \\$fields ) {",
+      "\t${1:// Add, remove, or modify checkout fields.}",
+      "\t\\$fields['billing']['${2:billing_custom}'] = array(",
+      "\t\t'type'     => '${3:text}',",
+      "\t\t'label'    => __( '${4:Custom Field}', '${5:your-textdomain}' ),",
+      "\t\t'required' => ${6:true},",
+      "\t\t'priority' => ${7:120},",
+      "\t);",
+      "\treturn \\$fields;",
+      "\t$0",
+      "}, 10, 1 );"
+    ],
+    "description": "Modify all checkout fields"
+  },
+  "WC Filter: Countries": {
+    "prefix": "wc:filter:countries",
+    "body": [
+      "add_filter( 'woocommerce_countries_allowed_countries', function ( \\$countries ) {",
+      "\t${1:// Limit to specific countries.}",
+      "\treturn array(",
+      "\t\t'${2:US}' => \\$countries['$2'],",
+      "\t\t'${3:CA}' => \\$countries['$3'],",
+      "\t);",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Filter allowed countries"
+  },
+  "WC Filter: Currency": {
+    "prefix": "wc:filter:currency",
+    "body": [
+      "add_filter( 'woocommerce_currency', function ( \\$currency ) {",
+      "\t${1:// Dynamically change currency.}",
+      "\treturn '${2:EUR}';",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Change store currency"
+  },
+  "WC Filter: Default Address Fields": {
+    "prefix": "wc:filter:default_address_fields",
+    "body": [
+      "add_filter( 'woocommerce_default_address_fields', function ( \\$fields ) {",
+      "\t${1:// Modify address field defaults (applies to billing and shipping).}",
+      "\treturn \\$fields;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Modify default address fields"
+  },
+  "WC Filter: Email Attachments": {
+    "prefix": "wc:filter:email_attachments",
+    "body": [
+      "add_filter( 'woocommerce_email_attachments', function ( \\$attachments, \\$email_id, \\$order, \\$email ) {",
+      "\tif ( '${1:customer_completed_order}' === \\$email_id ) {",
+      "\t\t\\$attachments[] = ${2:WP_CONTENT_DIR . '/uploads/terms.pdf'};",
+      "\t}",
+      "\treturn \\$attachments;",
+      "\t$0",
+      "}, 10, 4 );"
+    ],
+    "description": "Add email attachments"
+  },
+  "WC Filter: Email Headers": {
+    "prefix": "wc:filter:email_headers",
+    "body": [
+      "add_filter( 'woocommerce_email_headers', function ( \\$headers, \\$email_id, \\$order, \\$email ) {",
+      "\tif ( '${1:new_order}' === \\$email_id ) {",
+      "\t\t\\$headers .= 'Bcc: ${2:admin@example.com}' . \"\\r\\n\";",
+      "\t}",
+      "\treturn \\$headers;",
+      "\t$0",
+      "}, 10, 4 );"
+    ],
+    "description": "Modify email headers"
+  },
+  "WC Filter: Email Recipient": {
+    "prefix": "wc:filter:email_recipient",
+    "body": [
+      "add_filter( 'woocommerce_email_recipient_${1:new_order}', function ( \\$recipient, \\$order, \\$email ) {",
+      "\t${2:// Add additional recipient.}",
+      "\t\\$recipient .= ',${3:manager@example.com}';",
+      "\treturn \\$recipient;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify email recipient"
+  },
+  "WC Filter: Locate Template": {
+    "prefix": "wc:filter:locate_template",
+    "body": [
+      "add_filter( 'woocommerce_locate_template', function ( \\$template, \\$template_name, \\$template_path ) {",
+      "\tif ( '${1:single-product/add-to-cart/simple.php}' === \\$template_name ) {",
+      "\t\t\\$template = ${2:plugin_dir_path( __FILE__ ) . 'templates/' . \\$template_name};",
+      "\t}",
+      "\treturn \\$template;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Override template location"
+  },
+  "WC Filter: Order Item Name": {
+    "prefix": "wc:filter:order_item_name",
+    "body": [
+      "add_filter( 'woocommerce_order_item_name', function ( \\$item_name, \\$item, \\$is_visible ) {",
+      "\t${1:// Modify order item display name.}",
+      "\treturn \\$item_name;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Modify order item name"
+  },
+  "WC Filter: Order Number": {
+    "prefix": "wc:filter:order_number",
+    "body": [
+      "add_filter( 'woocommerce_order_number', function ( \\$order_number, \\$order ) {",
+      "\treturn '${1:ORD-}' . \\$order_number;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify displayed order number"
+  },
+  "WC Filter: Payment Complete Status": {
+    "prefix": "wc:filter:payment_complete_status",
+    "body": [
+      "add_filter( 'woocommerce_payment_complete_order_status', function ( \\$status, \\$order_id, \\$order ) {",
+      "\t${1:// Change order status after payment.}",
+      "\treturn '${2:completed}';",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Change status after payment"
+  },
+  "WC Filter: Price": {
+    "prefix": "wc:filter:price",
+    "body": [
+      "add_filter( 'woocommerce_product_get_price', function ( \\$price, \\$product ) {",
+      "\t${1:// Modify product price.}",
+      "\treturn \\$price;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify product price"
+  },
+  "WC Filter: Price Html": {
+    "prefix": "wc:filter:price_html",
+    "body": [
+      "add_filter( 'woocommerce_get_price_html', function ( \\$price_html, \\$product ) {",
+      "\t${1:// Modify price display.}",
+      "\treturn \\$price_html;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify price HTML display"
+  },
+  "WC Filter: Product Data Tabs": {
+    "prefix": "wc:filter:product_data_tabs",
+    "body": [
+      "add_filter( 'woocommerce_product_data_tabs', function ( \\$tabs ) {",
+      "\t\\$tabs['${1:custom_tab}'] = array(",
+      "\t\t'label'    => __( '${2:Custom}', '${3:your-textdomain}' ),",
+      "\t\t'target'   => '$1_product_data',",
+      "\t\t'priority' => ${4:70},",
+      "\t);",
+      "\treturn \\$tabs;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Admin product data tabs"
+  },
+  "WC Filter: Product Tabs": {
+    "prefix": "wc:filter:product_tabs",
+    "body": [
+      "add_filter( 'woocommerce_product_tabs', function ( \\$tabs ) {",
+      "\t\\$tabs['${1:custom_tab}'] = array(",
+      "\t\t'title'    => __( '${2:Custom Tab}', '${3:your-textdomain}' ),",
+      "\t\t'priority' => ${4:50},",
+      "\t\t'callback' => function () {",
+      "\t\t\t${5:echo '<h2>Custom Tab Content</h2>';}",
+      "\t\t},",
+      "\t);",
+      "\treturn \\$tabs;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Add/remove product tabs"
+  },
+  "WC Filter: Product Visible": {
+    "prefix": "wc:filter:product_visible",
+    "body": [
+      "add_filter( 'woocommerce_product_is_visible', function ( \\$visible, \\$product_id ) {",
+      "\t${1:// Return false to hide product.}",
+      "\treturn \\$visible;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Control product visibility"
+  },
+  "WC Filter: Regular Price": {
+    "prefix": "wc:filter:regular_price",
+    "body": [
+      "add_filter( 'woocommerce_product_get_regular_price', function ( \\$price, \\$product ) {",
+      "\t${1:// Modify regular price.}",
+      "\treturn \\$price;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify regular price"
+  },
+  "WC Filter: Sale Price": {
+    "prefix": "wc:filter:sale_price",
+    "body": [
+      "add_filter( 'woocommerce_product_get_sale_price', function ( \\$price, \\$product ) {",
+      "\t${1:// Modify sale price.}",
+      "\treturn \\$price;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Modify sale price"
+  },
+  "WC Filter: Shipping Fields": {
+    "prefix": "wc:filter:shipping_fields",
+    "body": [
+      "add_filter( 'woocommerce_shipping_fields', function ( \\$fields ) {",
+      "\t${1:// Modify shipping fields.}",
+      "\treturn \\$fields;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Modify shipping fields"
+  },
+  "WC Filter: Short Description": {
+    "prefix": "wc:filter:short_description",
+    "body": [
+      "add_filter( 'woocommerce_short_description', function ( \\$description ) {",
+      "\t${1:// Modify short description.}",
+      "\treturn \\$description;",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Modify product short description"
+  },
+  "WC CRUD: Customer": {
+    "prefix": "wc:get:customer",
+    "body": [
+      "\\$customer = new WC_Customer( ${1:user_id} );",
+      "\\$email      = \\$customer->get_email();",
+      "\\$first_name = \\$customer->get_first_name();",
+      "\\$last_name  = \\$customer->get_last_name();",
+      "\\$orders     = \\$customer->get_order_count();",
+      "\\$spent      = \\$customer->get_total_spent();",
+      "$0"
+    ],
+    "description": "Get customer by user ID"
+  },
+  "WC CRUD: Order (order)": {
+    "prefix": "wc:get:order",
+    "body": [
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "if ( ! \\$order ) {",
+      "\treturn;",
+      "}",
+      "\\$status   = \\$order->get_status();",
+      "\\$total    = \\$order->get_total();",
+      "\\$billing  = \\$order->get_billing_email();",
+      "\\$items    = \\$order->get_items();",
+      "$0"
+    ],
+    "description": "Get order by ID"
+  },
+  "WC CRUD: Orders": {
+    "prefix": "wc:get:orders",
+    "body": [
+      "\\$orders = wc_get_orders( array(",
+      "\t'status'       => '${1|pending,processing,on-hold,completed,cancelled,refunded,failed|}',",
+      "\t'limit'        => ${2:20},",
+      "\t'orderby'      => '${3:date}',",
+      "\t'order'        => 'DESC',",
+      "\t'date_created' => '${4:>2024-01-01}',",
+      ") );",
+      "foreach ( \\$orders as \\$order ) {",
+      "\t${5:// \\$order->get_id()}",
+      "}",
+      "$0"
+    ],
+    "description": "Query multiple orders"
+  },
+  "WC CRUD: Product (product)": {
+    "prefix": "wc:get:product",
+    "body": [
+      "\\$product = wc_get_product( ${1:product_id} );",
+      "if ( ! \\$product ) {",
+      "\treturn;",
+      "}",
+      "\\$name  = \\$product->get_name();",
+      "\\$price = \\$product->get_price();",
+      "\\$sku   = \\$product->get_sku();",
+      "\\$stock = \\$product->get_stock_quantity();",
+      "$0"
+    ],
+    "description": "Get product by ID"
+  },
+  "WC CRUD: Products": {
+    "prefix": "wc:get:products",
+    "body": [
+      "\\$products = wc_get_products( array(",
+      "\t'status'   => 'publish',",
+      "\t'limit'    => ${1:20},",
+      "\t'orderby'  => '${2:date}',",
+      "\t'order'    => 'DESC',",
+      "\t'type'     => '${3:simple}',",
+      "\t'category' => array( '${4:clothing}' ),",
+      ") );",
+      "foreach ( \\$products as \\$product ) {",
+      "\t${5:// \\$product->get_name()}",
+      "}",
+      "$0"
+    ],
+    "description": "Query multiple products"
+  },
+  "WC Hook": {
+    "prefix": "wc:hook",
+    "body": [
+      "${1|add_action,add_filter|}('${2:woocommerce_init}', function(${3}) {",
+      "\t$0",
+      "}, ${4:10}, ${5:1});"
+    ],
+    "description": "Generic WooCommerce hook (choice: action or filter)"
+  },
+  "WC HPOS: Check": {
+    "prefix": "wc:hpos:check",
+    "body": [
+      "\\$hpos_enabled = wc_get_container()",
+      "\t->get( \\Automattic\\WooCommerce\\Internal\\DataStores\\Orders\\CustomOrdersTableController::class )",
+      "\t->custom_orders_table_usage_is_enabled();",
+      "",
+      "if ( \\$hpos_enabled ) {",
+      "\t${1:// HPOS is active — orders in custom tables.}",
+      "} else {",
+      "\t${2:// Legacy mode — orders stored as posts.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if HPOS is active"
+  },
+  "WC HPOS: Custom Table": {
+    "prefix": "wc:hpos:custom_table",
+    "body": [
+      "add_action( 'woocommerce_installed', function () {",
+      "\tglobal \\$wpdb;",
+      "\t\\$table = \\$wpdb->prefix . '${1:custom_order_data}';",
+      "\tif ( \\$wpdb->get_var( \\$wpdb->prepare( 'SHOW TABLES LIKE %s', \\$table ) ) !== \\$table ) {",
+      "\t\t\\$charset = \\$wpdb->get_charset_collate();",
+      "\t\t\\$wpdb->query(",
+      "\t\t\t\"CREATE TABLE \\$table (",
+      "\t\t\t\tid BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,",
+      "\t\t\t\torder_id BIGINT UNSIGNED NOT NULL,",
+      "\t\t\t\t${2:custom_column} ${3:VARCHAR(255)} DEFAULT NULL,",
+      "\t\t\t\tINDEX idx_order_id (order_id)",
+      "\t\t\t) \\$charset\"",
+      "\t\t);",
+      "\t}",
+      "} );",
+      "$0"
+    ],
+    "description": "Extend HPOS custom tables"
+  },
+  "WC HPOS: Declare": {
+    "prefix": "wc:hpos:declare",
+    "body": [
+      "add_action( 'before_woocommerce_init', function () {",
+      "\tif ( class_exists( '\\\\Automattic\\\\WooCommerce\\\\Utilities\\\\FeaturesUtil' ) ) {",
+      "\t\t\\\\Automattic\\\\WooCommerce\\\\Utilities\\\\FeaturesUtil::declare_compatibility(",
+      "\t\t\t'custom_order_tables',",
+      "\t\t\t${1:__FILE__},",
+      "\t\t\t${2:true}",
+      "\t\t);",
+      "\t}",
+      "} );",
+      "$0"
+    ],
+    "description": "Declare HPOS compatibility"
+  },
+  "WC HPOS: Meta": {
+    "prefix": "wc:hpos:meta",
+    "body": [
+      "// HPOS-compatible: always use WC_Order methods, never post meta.",
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "",
+      "// Read meta.",
+      "\\$value = \\$order->get_meta( '${2:_custom_key}', true );",
+      "",
+      "// Write meta.",
+      "\\$order->update_meta_data( '$2', ${3:'new_value'} );",
+      "\\$order->save();",
+      "$0"
+    ],
+    "description": "HPOS-safe order meta"
+  },
+  "WC HPOS: Order": {
+    "prefix": "wc:hpos:order",
+    "body": [
+      "// Works with both HPOS and legacy post storage.",
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "if ( ! \\$order instanceof WC_Order ) {",
+      "\treturn;",
+      "}",
+      "\\$order_id = \\$order->get_id();",
+      "\\$status   = \\$order->get_status();",
+      "\\$total    = \\$order->get_total();",
+      "$0"
+    ],
+    "description": "HPOS-safe order retrieval"
+  },
+  "WC HPOS: Query": {
+    "prefix": "wc:hpos:query",
+    "body": [
+      "// Uses wc_get_orders() — works with both HPOS and legacy.",
+      "// NEVER use WP_Query for orders when HPOS may be active.",
+      "\\$orders = wc_get_orders( array(",
+      "\t'status'       => '${1|pending,processing,on-hold,completed,cancelled,refunded,failed|}',",
+      "\t'limit'        => ${2:20},",
+      "\t'meta_query'   => array(",
+      "\t\tarray(",
+      "\t\t\t'key'   => '${3:_custom_key}',",
+      "\t\t\t'value' => '${4:value}',",
+      "\t\t),",
+      "\t),",
+      ") );",
+      "$0"
+    ],
+    "description": "HPOS-compatible order query"
+  },
+  "WC Conditional": {
+    "prefix": "wc:if",
+    "body": [
+      "if (${1|is_product,is_shop,is_cart,is_checkout,is_account_page,is_wc_endpoint_url,is_product_category,is_product_tag,is_order_received_page,is_woocommerce,wp_doing_ajax|}(${2})) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "WooCommerce conditional check (choice of function)"
+  },
+  "WC Conditional: Account": {
+    "prefix": "wc:is:account",
+    "body": [
+      "if ( is_account_page() ) {",
+      "\t${1:// On the My Account page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if account page"
+  },
+  "WC Conditional: Ajax": {
+    "prefix": "wc:is:ajax",
+    "body": [
+      "if ( wp_doing_ajax() ) {",
+      "\t${1:// Running in AJAX context.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if WC AJAX request"
+  },
+  "WC Conditional: Cart": {
+    "prefix": "wc:is:cart",
+    "body": [
+      "if ( is_cart() ) {",
+      "\t${1:// On the cart page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if cart page"
+  },
+  "WC Conditional: Category": {
+    "prefix": "wc:is:category",
+    "body": [
+      "if ( is_product_category( '${1:clothing}' ) ) {",
+      "\t${2:// On a specific product category archive.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if product category"
+  },
+  "WC Conditional: Checkout": {
+    "prefix": "wc:is:checkout",
+    "body": [
+      "if ( is_checkout() ) {",
+      "\t${1:// On the checkout page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if checkout page"
+  },
+  "WC Conditional: Hpos": {
+    "prefix": "wc:is:hpos",
+    "body": [
+      "if ( wc_get_container()->get( \\Automattic\\WooCommerce\\Internal\\DataStores\\Orders\\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled() ) {",
+      "\t${1:// HPOS (High-Performance Order Storage) is active.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if HPOS is enabled"
+  },
+  "WC Conditional: Order Received": {
+    "prefix": "wc:is:order_received",
+    "body": [
+      "if ( is_order_received_page() ) {",
+      "\t${1:// On the order received (thank you) page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if thank you page"
+  },
+  "WC Conditional: Product": {
+    "prefix": "wc:is:product",
+    "body": [
+      "if ( is_product() ) {",
+      "\t${1:// On a single product page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if single product"
+  },
+  "WC Conditional: Rest": {
+    "prefix": "wc:is:rest",
+    "body": [
+      "if ( WC()->is_rest_api_request() ) {",
+      "\t${1:// Running in REST API context.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if WC REST request"
+  },
+  "WC Conditional: Shop": {
+    "prefix": "wc:is:shop",
+    "body": [
+      "if ( is_shop() ) {",
+      "\t${1:// On the main shop page.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if shop page"
+  },
+  "WC Conditional: Tag": {
+    "prefix": "wc:is:tag",
+    "body": [
+      "if ( is_product_tag( '${1:sale}' ) ) {",
+      "\t${2:// On a specific product tag archive.}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if product tag"
+  },
+  "WC Conditional: Woocommerce": {
+    "prefix": "wc:is:woocommerce",
+    "body": [
+      "if ( is_woocommerce() ) {",
+      "\t${1:// On a WooCommerce page (shop, product, or category).}",
+      "}",
+      "$0"
+    ],
+    "description": "Check if any WC page"
+  },
+  "WC Log": {
+    "prefix": "wc:log",
+    "body": [
+      "wc_get_logger()->${1|error,warning,notice,info,debug,critical,alert,emergency|}(",
+      "\t${2:'Log message.'},",
+      "\tarray('source' => '${3:custom-plugin}')",
+      ");",
+      "$0"
+    ],
+    "description": "WooCommerce logger (choice of log level)"
+  },
+  "WC Log: Error": {
+    "prefix": "wc:log:error",
+    "body": [
+      "wc_get_logger()->error(",
+      "\t${1:'Error message: '} . ${2:\\$e->getMessage()},",
+      "\tarray( 'source' => '${3:custom-plugin}' )",
+      ");",
+      "$0"
+    ],
+    "description": "Log error to WC logger"
+  },
+  "WC Log: Info": {
+    "prefix": "wc:log:info",
+    "body": [
+      "wc_get_logger()->info(",
+      "\t${1:'Info message.'},",
+      "\tarray( 'source' => '${2:custom-plugin}' )",
+      ");",
+      "$0"
+    ],
+    "description": "Log info to WC logger"
+  },
+  "WC Meta": {
+    "prefix": "wc:meta",
+    "body": [
+      "\\$order = wc_get_order(${1:order_id});",
+      "",
+      "// Read",
+      "\\$value = \\$order->get_meta('${2:_custom_key}', true);",
+      "",
+      "// Write",
+      "\\$order->${3|update_meta_data,delete_meta_data,add_meta_data|}('$2', ${4:'value'});",
+      "\\$order->save();",
+      "$0"
+    ],
+    "description": "Order meta operations (choice: update/delete/add)"
+  },
+  "WC Security: Verify": {
+    "prefix": "wc:nonce:verify",
+    "body": [
+      "if ( ! isset( \\$_POST['${1:_custom_nonce}'] ) || ! wp_verify_nonce( sanitize_key( \\$_POST['$1'] ), '${2:custom_action}' ) ) {",
+      "\twp_die( esc_html__( 'Security check failed.', '${3:your-textdomain}' ) );",
+      "}",
+      "$0"
+    ],
+    "description": "WC nonce verification"
+  },
+  "WC Notice": {
+    "prefix": "wc:notice",
+    "body": [
+      "wc_add_notice(",
+      "\t__('${1:Message.}', '${2:your-textdomain}'),",
+      "\t'${3|error,success,notice|}'",
+      ");",
+      "$0"
+    ],
+    "description": "WooCommerce notice (choice: error/success/notice)"
+  },
+  "WC Notice: Error": {
+    "prefix": "wc:notice:error",
+    "body": [
+      "wc_add_notice(",
+      "\t__( '${1:Something went wrong.}', '${2:your-textdomain}' ),",
+      "\t'error'",
+      ");",
+      "$0"
+    ],
+    "description": "Add error notice"
+  },
+  "WC Notice: Info": {
+    "prefix": "wc:notice:info",
+    "body": [
+      "wc_add_notice(",
+      "\t__( '${1:Please note the following.}', '${2:your-textdomain}' ),",
+      "\t'notice'",
+      ");",
+      "$0"
+    ],
+    "description": "Add info notice"
+  },
+  "WC Notice: Success": {
+    "prefix": "wc:notice:success",
+    "body": [
+      "wc_add_notice(",
+      "\t__( '${1:Action completed successfully.}', '${2:your-textdomain}' ),",
+      "\t'success'",
+      ");",
+      "$0"
+    ],
+    "description": "Add success notice"
+  },
+  "WC CRUD: Items": {
+    "prefix": "wc:order:items",
+    "body": [
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "foreach ( \\$order->get_items() as \\$item_id => \\$item ) {",
+      "\t\\$product_id = \\$item->get_product_id();",
+      "\t\\$name       = \\$item->get_name();",
+      "\t\\$quantity   = \\$item->get_quantity();",
+      "\t\\$total      = \\$item->get_total();",
+      "\t\\$product    = \\$item->get_product();",
+      "\t${2:// Process item.}",
+      "}",
+      "$0"
+    ],
+    "description": "Loop through order items"
+  },
+  "WC CRUD: Note": {
+    "prefix": "wc:order:note",
+    "body": [
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "\\$order->add_order_note(",
+      "\t${2:'Custom note for this order.'},",
+      "\t${3:0}, ${4:// 1 = customer note, 0 = private}",
+      "\t${5:false} ${6:// added_by_user}",
+      ");",
+      "$0"
+    ],
+    "description": "Add note to order"
+  },
+  "WC CRUD: Status": {
+    "prefix": "wc:order:status",
+    "body": [
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "\\$order->update_status( '${2|pending,processing,on-hold,completed,cancelled,refunded,failed|}', __( '${3:Order fulfilled.}', '${4:your-textdomain}' ) );",
+      "$0"
+    ],
+    "description": "Update order status"
+  },
+  "WC CRUD: Variations": {
+    "prefix": "wc:product:variations",
+    "body": [
+      "\\$product = wc_get_product( ${1:product_id} );",
+      "if ( \\$product->is_type( 'variable' ) ) {",
+      "\t\\$variations = \\$product->get_available_variations();",
+      "\tforeach ( \\$variations as \\$variation ) {",
+      "\t\t\\$variation_id = \\$variation['variation_id'];",
+      "\t\t\\$price        = \\$variation['display_price'];",
+      "\t\t\\$attributes   = \\$variation['attributes'];",
+      "\t\t${2:// Process variation.}",
+      "\t}",
+      "}",
+      "$0"
+    ],
+    "description": "Get product variations"
+  },
+  "WC Query: By Date": {
+    "prefix": "wc:query:by_date",
+    "body": [
+      "\\$orders = wc_get_orders( array(",
+      "\t'limit'        => ${1:50},",
+      "\t'date_created' => '${2:2024-01-01}...${3:2024-12-31}',",
+      "\t'status'       => '${4:completed}',",
+      ") );",
+      "$0"
+    ],
+    "description": "Orders by date range"
+  },
+  "WC Query: By Meta": {
+    "prefix": "wc:query:by_meta",
+    "body": [
+      "\\$products = wc_get_products( array(",
+      "\t'limit'      => ${1:20},",
+      "\t'meta_query' => array(",
+      "\t\tarray(",
+      "\t\t\t'key'     => '${2:_custom_key}',",
+      "\t\t\t'value'   => '${3:custom_value}',",
+      "\t\t\t'compare' => '${4|=,!=,>,>=,<,<=,LIKE,NOT LIKE,IN,NOT IN,BETWEEN,EXISTS,NOT EXISTS|}',",
+      "\t\t),",
+      "\t),",
+      ") );",
+      "$0"
+    ],
+    "description": "Products by custom meta"
+  },
+  "WC Query: Categories": {
+    "prefix": "wc:query:categories",
+    "body": [
+      "\\$categories = get_terms( array(",
+      "\t'taxonomy'   => 'product_cat',",
+      "\t'hide_empty' => ${1:false},",
+      "\t'orderby'    => '${2:name}',",
+      "\t'order'      => 'ASC',",
+      "\t'parent'     => ${3:0},",
+      ") );",
+      "foreach ( \\$categories as \\$category ) {",
+      "\t${4:// \\$category->term_id, \\$category->name}",
+      "}",
+      "$0"
+    ],
+    "description": "Query product categories"
+  },
+  "WC Query: Coupons": {
+    "prefix": "wc:query:coupons",
+    "body": [
+      "\\$coupons = get_posts( array(",
+      "\t'post_type'      => 'shop_coupon',",
+      "\t'posts_per_page' => ${1:20},",
+      "\t'post_status'    => 'publish',",
+      "\t'orderby'        => 'date',",
+      "\t'order'          => 'DESC',",
+      ") );",
+      "foreach ( \\$coupons as \\$coupon_post ) {",
+      "\t\\$coupon = new WC_Coupon( \\$coupon_post->ID );",
+      "\t${2:// \\$coupon->get_code()}",
+      "}",
+      "$0"
+    ],
+    "description": "Query coupons"
+  },
+  "WC Query: Customers": {
+    "prefix": "wc:query:customers",
+    "body": [
+      "\\$customers = get_users( array(",
+      "\t'role'       => 'customer',",
+      "\t'number'     => ${1:20},",
+      "\t'orderby'    => 'registered',",
+      "\t'order'      => 'DESC',",
+      "\t'meta_query' => array(",
+      "\t\tarray(",
+      "\t\t\t'key'     => '${2:paying_customer}',",
+      "\t\t\t'value'   => '1',",
+      "\t\t\t'compare' => '=',",
+      "\t\t),",
+      "\t),",
+      ") );",
+      "$0"
+    ],
+    "description": "Query WooCommerce customers"
+  },
+  "WC Query: Order Query": {
+    "prefix": "wc:query:order_query",
+    "body": [
+      "\\$query = new WC_Order_Query( array(",
+      "\t'limit'        => ${1:20},",
+      "\t'status'       => '${2:completed}',",
+      "\t'date_created' => '${3:>2024-01-01}',",
+      "\t'orderby'      => 'date',",
+      "\t'order'        => 'DESC',",
+      "\t'return'       => 'objects',",
+      ") );",
+      "\\$orders = \\$query->get_orders();",
+      "$0"
+    ],
+    "description": "WC_Order_Query object"
+  },
+  "WC Query: Orders": {
+    "prefix": "wc:query:orders",
+    "body": [
+      "\\$orders = wc_get_orders( array(",
+      "\t'status'       => array( '${1:processing}', '${2:completed}' ),",
+      "\t'limit'        => ${3:50},",
+      "\t'date_created' => '${4:>2024-01-01}',",
+      "\t'customer'     => ${5:'user@example.com'},",
+      "\t'meta_query'   => array(",
+      "\t\tarray(",
+      "\t\t\t'key'   => '${6:_custom_key}',",
+      "\t\t\t'value' => '${7:custom_value}',",
+      "\t\t),",
+      "\t),",
+      ") );",
+      "$0"
+    ],
+    "description": "Advanced order query"
+  },
+  "WC Query: Product Query": {
+    "prefix": "wc:query:product_query",
+    "body": [
+      "\\$query = new WC_Product_Query( array(",
+      "\t'limit'    => ${1:20},",
+      "\t'status'   => 'publish',",
+      "\t'orderby'  => '${2:date}',",
+      "\t'order'    => 'DESC',",
+      "\t'return'   => 'objects',",
+      ") );",
+      "\\$products = \\$query->get_products();",
+      "$0"
+    ],
+    "description": "WC_Product_Query object"
+  },
+  "WC Query: Products": {
+    "prefix": "wc:query:products",
+    "body": [
+      "\\$products = wc_get_products( array(",
+      "\t'status'   => 'publish',",
+      "\t'type'     => '${1|simple,variable,grouped,external|}',",
+      "\t'limit'    => ${2:50},",
+      "\t'category' => array( '${3:clothing}' ),",
+      "\t'tag'      => array( '${4:sale}' ),",
+      "\t'sku'      => '${5:}',",
+      "\t'orderby'  => '${6:date}',",
+      "\t'order'    => 'DESC',",
+      ") );",
+      "$0"
+    ],
+    "description": "Advanced product query"
+  },
+  "WC Query: Subscriptions": {
+    "prefix": "wc:query:subscriptions",
+    "body": [
+      "\\$subscriptions = wcs_get_subscriptions( array(",
+      "\t'subscriptions_per_page' => ${1:20},",
+      "\t'subscription_status'    => '${2:active}',",
+      "\t'customer_id'            => ${3:0},",
+      ") );",
+      "foreach ( \\$subscriptions as \\$subscription_id => \\$subscription ) {",
+      "\t${4:// \\$subscription->get_status()}",
+      "}",
+      "$0"
+    ],
+    "description": "Query WC Subscriptions"
+  },
+  "WC CRUD: Create (create)": {
+    "prefix": "wc:refund:create",
+    "body": [
+      "\\$refund = wc_create_refund( array(",
+      "\t'order_id'       => ${1:order_id},",
+      "\t'amount'         => ${2:'10.00'},",
+      "\t'reason'         => '${3:Customer request.}',",
+      "\t'refund_payment' => ${4:true},",
+      ") );",
+      "if ( is_wp_error( \\$refund ) ) {",
+      "\t${5:// Handle error.}",
+      "}",
+      "$0"
+    ],
+    "description": "Create refund for order"
+  },
+  "WC REST: Auth": {
+    "prefix": "wc:rest:auth",
+    "body": [
+      "if ( ! current_user_can( '${1|manage_options,manage_woocommerce,edit_posts,read|}' ) ) {",
+      "\treturn new WP_Error(",
+      "\t\t'rest_forbidden',",
+      "\t\t__( '${2:You do not have permission.}', '${3:your-textdomain}' ),",
+      "\t\tarray( 'status' => 403 )",
+      "\t);",
+      "}",
+      "$0"
+    ],
+    "description": "REST authentication check"
+  },
+  "WC REST: Endpoint": {
+    "prefix": "wc:rest:endpoint",
+    "body": [
+      "add_action( 'rest_api_init', function () {",
+      "\tregister_rest_route( '${1:custom/v1}', '/${2:resource}', array(",
+      "\t\tarray(",
+      "\t\t\t'methods'             => '${3|GET,POST,PUT,PATCH,DELETE|}',",
+      "\t\t\t'callback'            => function ( WP_REST_Request \\$request ) {",
+      "\t\t\t\t${4:// Handle request.}",
+      "\t\t\t\treturn rest_ensure_response( array( 'success' => true ) );",
+      "\t\t\t},",
+      "\t\t\t'permission_callback' => function () {",
+      "\t\t\t\treturn current_user_can( '${5|manage_options,manage_woocommerce,edit_posts,read|}' );",
+      "\t\t\t},",
+      "\t\t),",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "Custom REST endpoint scaffold"
+  },
+  "WC REST: Extend": {
+    "prefix": "wc:rest:extend",
+    "body": [
+      "add_filter( 'woocommerce_rest_prepare_product_object', function ( \\$response, \\$product, \\$request ) {",
+      "\t\\$response->data['${1:custom_field}'] = \\$product->get_meta( '${2:_custom_key}' );",
+      "\treturn \\$response;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Extend WC REST response"
+  },
+  "WC REST: Get": {
+    "prefix": "wc:rest:get",
+    "body": [
+      "add_action( 'rest_api_init', function () {",
+      "\tregister_rest_route( '${1:custom/v1}', '/${2:items}', array(",
+      "\t\t'methods'             => 'GET',",
+      "\t\t'callback'            => function ( WP_REST_Request \\$request ) {",
+      "\t\t\t\\$page     = \\$request->get_param( 'page' ) ?: 1;",
+      "\t\t\t\\$per_page = \\$request->get_param( 'per_page' ) ?: 10;",
+      "\t\t\t${3:// Fetch and return data.}",
+      "\t\t\treturn rest_ensure_response( array() );",
+      "\t\t},",
+      "\t\t'permission_callback' => function () {",
+      "\t\t\treturn current_user_can( '${4|manage_options,manage_woocommerce,edit_posts,read|}' );",
+      "\t\t},",
+      "\t\t'args'                => array(",
+      "\t\t\t'page'     => array( 'type' => 'integer', 'default' => 1 ),",
+      "\t\t\t'per_page' => array( 'type' => 'integer', 'default' => 10 ),",
+      "\t\t),",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "GET endpoint with parameters"
+  },
+  "WC REST: Post": {
+    "prefix": "wc:rest:post",
+    "body": [
+      "add_action( 'rest_api_init', function () {",
+      "\tregister_rest_route( '${1:custom/v1}', '/${2:items}', array(",
+      "\t\t'methods'             => 'POST',",
+      "\t\t'callback'            => function ( WP_REST_Request \\$request ) {",
+      "\t\t\t\\$params = \\$request->get_json_params();",
+      "\t\t\t${3:// Process and save data.}",
+      "\t\t\treturn rest_ensure_response( array(",
+      "\t\t\t\t'id'      => ${4:1},",
+      "\t\t\t\t'created' => true,",
+      "\t\t\t) );",
+      "\t\t},",
+      "\t\t'permission_callback' => function () {",
+      "\t\t\treturn current_user_can( '${5|manage_options,manage_woocommerce,edit_posts,read|}' );",
+      "\t\t},",
+      "\t\t'args'                => array(",
+      "\t\t\t'${6:name}' => array(",
+      "\t\t\t\t'type'              => 'string',",
+      "\t\t\t\t'required'          => true,",
+      "\t\t\t\t'sanitize_callback' => 'sanitize_text_field',",
+      "\t\t\t),",
+      "\t\t),",
+      "\t) );",
+      "} );",
+      "$0"
+    ],
+    "description": "POST endpoint with validation"
+  },
+  "WC REST: Request": {
+    "prefix": "wc:rest:request",
+    "body": [
+      "\\$request  = new WP_REST_Request( '${1|GET,POST,PUT,PATCH,DELETE|}', '/wc/v3/${2:products}' );",
+      "\\$request->set_query_params( array(",
+      "\t'per_page' => ${3:10},",
+      "\t'status'   => '${4:publish}',",
+      ") );",
+      "\\$response = rest_do_request( \\$request );",
+      "\\$data     = rest_get_server()->response_to_data( \\$response, false );",
+      "$0"
+    ],
+    "description": "Internal WC REST request"
+  },
+  "WC REST: Schema": {
+    "prefix": "wc:rest:schema",
+    "body": [
+      "public function get_item_schema() {",
+      "\treturn array(",
+      "\t\t'\\$schema'    => 'http://json-schema.org/draft-04/schema#',",
+      "\t\t'title'      => '${1:resource}',",
+      "\t\t'type'       => 'object',",
+      "\t\t'properties' => array(",
+      "\t\t\t'id' => array(",
+      "\t\t\t\t'description' => __( '${2:Unique identifier.}', '${3:your-textdomain}' ),",
+      "\t\t\t\t'type'        => 'integer',",
+      "\t\t\t\t'context'     => array( 'view', 'edit' ),",
+      "\t\t\t\t'readonly'    => true,",
+      "\t\t\t),",
+      "\t\t\t'${4:name}' => array(",
+      "\t\t\t\t'description' => __( '${5:Resource name.}', '$3' ),",
+      "\t\t\t\t'type'        => 'string',",
+      "\t\t\t\t'context'     => array( 'view', 'edit' ),",
+      "\t\t\t),",
+      "\t\t),",
+      "\t);",
+      "}",
+      "$0"
+    ],
+    "description": "REST schema definition"
+  },
+  "WC REST: Webhook": {
+    "prefix": "wc:rest:webhook",
+    "body": [
+      "add_filter( 'woocommerce_webhook_topic_hooks', function ( \\$topic_hooks ) {",
+      "\t\\$topic_hooks['${1:custom.event}'] = array(",
+      "\t\t'${2:custom_action_hook}',",
+      "\t);",
+      "\treturn \\$topic_hooks;",
+      "} );",
+      "",
+      "add_filter( 'woocommerce_valid_webhook_events', function ( \\$events ) {",
+      "\t\\$events[] = '${3:event}';",
+      "\treturn \\$events;",
+      "} );",
+      "",
+      "add_filter( 'woocommerce_valid_webhook_resources', function ( \\$resources ) {",
+      "\t\\$resources[] = '${4:custom}';",
+      "\treturn \\$resources;",
+      "} );",
+      "$0"
+    ],
+    "description": "Register custom webhook topic"
+  },
+  "WC Security: Order": {
+    "prefix": "wc:sanitize:order",
+    "body": [
+      "\\$order_id = absint( \\$_${1:POST}['${2:order_id}'] ?? 0 );",
+      "\\$order    = wc_get_order( \\$order_id );",
+      "if ( ! \\$order ) {",
+      "\twp_send_json_error( array( 'message' => 'Invalid order.' ) );",
+      "}",
+      "// Verify user owns this order or is admin.",
+      "if ( ! current_user_can( 'manage_woocommerce' ) && (int) \\$order->get_customer_id() !== get_current_user_id() ) {",
+      "\twp_send_json_error( array( 'message' => 'Permission denied.' ) );",
+      "}",
+      "$0"
+    ],
+    "description": "Sanitize order data"
+  },
+  "WC Scheduler: Callback": {
+    "prefix": "wc:scheduler:callback",
+    "body": [
+      "add_action( '${1:custom_scheduled_action}', function ( ${2:\\$order_id} ) {",
+      "\ttry {",
+      "\t\t${3:// Process scheduled task.}",
+      "\t\t\\$order = wc_get_order( $2 );",
+      "\t\tif ( ! \\$order ) {",
+      "\t\t\treturn;",
+      "\t\t}",
+      "\t\t$0",
+      "\t} catch ( \\Exception \\$e ) {",
+      "\t\twc_get_logger()->error(",
+      "\t\t\t'Scheduled action failed: ' . \\$e->getMessage(),",
+      "\t\t\tarray( 'source' => '${4:custom-plugin}' )",
+      "\t\t);",
+      "\t}",
+      "} );"
+    ],
+    "description": "Action callback handler"
+  },
+  "WC Scheduler: Recurring": {
+    "prefix": "wc:scheduler:recurring",
+    "body": [
+      "as_schedule_recurring_action(",
+      "\ttime(),",
+      "\t${1:DAY_IN_SECONDS}, // interval",
+      "\t'${2:custom_daily_action}',",
+      "\tarray(),",
+      "\t'${3:custom-group}'",
+      ");",
+      "$0"
+    ],
+    "description": "Schedule recurring action"
+  },
+  "WC Scheduler: Search": {
+    "prefix": "wc:scheduler:search",
+    "body": [
+      "\\$actions = as_get_scheduled_actions( array(",
+      "\t'hook'     => '${1:custom_scheduled_action}',",
+      "\t'status'   => ${2:ActionScheduler_Store::STATUS_PENDING},",
+      "\t'group'    => '${3:custom-group}',",
+      "\t'per_page' => ${4:10},",
+      ") );",
+      "foreach ( \\$actions as \\$action_id => \\$action ) {",
+      "\t${5:// \\$action->get_schedule()->get_date()}",
+      "}",
+      "$0"
+    ],
+    "description": "Search scheduled actions"
+  },
+  "WC Scheduler: Single": {
+    "prefix": "wc:scheduler:single",
+    "body": [
+      "as_schedule_single_action(",
+      "\ttime() + ${1:3600}, // seconds from now",
+      "\t'${2:custom_scheduled_action}',",
+      "\tarray(",
+      "\t\t'${3:order_id}' => ${4:123},",
+      "\t),",
+      "\t'${5:custom-group}'",
+      ");",
+      "$0"
+    ],
+    "description": "Schedule single action"
+  },
+  "WC Shipping: Calculate": {
+    "prefix": "wc:shipping:calculate",
+    "body": [
+      "public function calculate_shipping( \\$package = array() ) {",
+      "\t\\$cost = ${1:0};",
+      "\tforeach ( \\$package['contents'] as \\$item_id => \\$values ) {",
+      "\t\t\\$product = \\$values['data'];",
+      "\t\t\\$qty     = \\$values['quantity'];",
+      "\t\t${2:// \\$cost += \\$product->get_weight() * \\$qty * 0.50;}",
+      "\t}",
+      "\t\\$this->add_rate( array(",
+      "\t\t'id'    => \\$this->get_rate_id(),",
+      "\t\t'label' => \\$this->title,",
+      "\t\t'cost'  => \\$cost,",
+      "\t) );",
+      "}",
+      "$0"
+    ],
+    "description": "Calculate shipping rates"
+  },
+  "WC Shipping: Free": {
+    "prefix": "wc:shipping:free",
+    "body": [
+      "add_filter( 'woocommerce_shipping_free_shipping_is_available', function ( \\$is_available, \\$package, \\$shipping_method ) {",
+      "\t\\$min_amount = ${1:50};",
+      "\t\\$cart_total = WC()->cart->get_cart_contents_total();",
+      "\treturn \\$cart_total >= \\$min_amount;",
+      "\t$0",
+      "}, 10, 3 );"
+    ],
+    "description": "Free shipping threshold"
+  },
+  "WC Shipping: Hide": {
+    "prefix": "wc:shipping:hide",
+    "body": [
+      "add_filter( 'woocommerce_package_rates', function ( \\$rates, \\$package ) {",
+      "\t${1:// Hide flat rate when free shipping is available.}",
+      "\tif ( isset( \\$rates['free_shipping:${2:1}'] ) ) {",
+      "\t\tunset( \\$rates['flat_rate:${3:2}'] );",
+      "\t}",
+      "\treturn \\$rates;",
+      "\t$0",
+      "}, 10, 2 );"
+    ],
+    "description": "Hide shipping methods conditionally"
+  },
+  "WC Shipping: Method": {
+    "prefix": "wc:shipping:method",
+    "body": [
+      "class ${1:WC_Shipping_Custom} extends WC_Shipping_Method {",
+      "",
+      "\tpublic function __construct( \\$instance_id = 0 ) {",
+      "\t\t\\$this->id                 = '${2:custom_shipping}';",
+      "\t\t\\$this->instance_id        = absint( \\$instance_id );",
+      "\t\t\\$this->method_title       = __( '${3:Custom Shipping}', '${4:your-textdomain}' );",
+      "\t\t\\$this->method_description = __( '${5:Custom shipping method.}', '$4' );",
+      "\t\t\\$this->supports           = array( 'shipping-zones', 'instance-settings' );",
+      "\t\t\\$this->enabled            = 'yes';",
+      "\t\t\\$this->title              = __( '$3', '$4' );",
+      "",
+      "\t\t\\$this->init();",
+      "\t}",
+      "",
+      "\tpublic function init() {",
+      "\t\t\\$this->init_form_fields();",
+      "\t\t\\$this->init_settings();",
+      "\t\tadd_action( 'woocommerce_update_options_shipping_' . \\$this->id, array( \\$this, 'process_admin_options' ) );",
+      "\t}",
+      "",
+      "\tpublic function init_form_fields() {",
+      "\t\t\\$this->instance_form_fields = array(",
+      "\t\t\t'cost' => array(",
+      "\t\t\t\t'title'   => __( 'Cost', '$4' ),",
+      "\t\t\t\t'type'    => 'price',",
+      "\t\t\t\t'default' => '${6:5.00}',",
+      "\t\t\t),",
+      "\t\t);",
+      "\t}",
+      "",
+      "\tpublic function calculate_shipping( \\$package = array() ) {",
+      "\t\t\\$this->add_rate( array(",
+      "\t\t\t'id'    => \\$this->get_rate_id(),",
+      "\t\t\t'label' => \\$this->title,",
+      "\t\t\t'cost'  => \\$this->get_option( 'cost', $6 ),",
+      "\t\t) );",
+      "\t}",
+      "}",
+      "",
+      "add_filter( 'woocommerce_shipping_methods', function ( \\$methods ) {",
+      "\t\\$methods['$2'] = '$1';",
+      "\treturn \\$methods;",
+      "} );",
+      "$0"
+    ],
+    "description": "Shipping method class scaffold"
+  },
+  "WC Shipping: Register": {
+    "prefix": "wc:shipping:register",
+    "body": [
+      "add_filter( 'woocommerce_shipping_methods', function ( \\$methods ) {",
+      "\t\\$methods['${1:custom_shipping}'] = '${2:WC_Shipping_Custom}';",
+      "\treturn \\$methods;",
+      "} );",
+      "$0"
+    ],
+    "description": "Register shipping method"
+  },
+  "WC Shipping: Zone": {
+    "prefix": "wc:shipping:zone",
+    "body": [
+      "\\$zones = WC_Shipping_Zones::get_zones();",
+      "foreach ( \\$zones as \\$zone_data ) {",
+      "\t\\$zone    = new WC_Shipping_Zone( \\$zone_data['id'] );",
+      "\t\\$methods = \\$zone->get_shipping_methods();",
+      "\t${1:// Process zone methods.}",
+      "}",
+      "$0"
+    ],
+    "description": "Get shipping zones"
+  },
+  "WC Template: After": {
+    "prefix": "wc:template:after",
+    "body": [
+      "add_action( 'woocommerce_after_${1:single_product_summary}', function () {",
+      "\t${2:echo '<div class=\"custom-after-content\">';}",
+      "\t$0",
+      "}, ${3:15} );"
+    ],
+    "description": "Add content after template"
+  },
+  "WC Template: Before": {
+    "prefix": "wc:template:before",
+    "body": [
+      "add_action( 'woocommerce_before_${1:single_product_summary}', function () {",
+      "\t${2:echo '<div class=\"custom-before-content\">';}",
+      "\t$0",
+      "}, ${3:5} );"
+    ],
+    "description": "Add content before template"
+  },
+  "WC Template: Locate": {
+    "prefix": "wc:template:locate",
+    "body": [
+      "\\$template = wc_locate_template(",
+      "\t'${1:single-product/title.php}',",
+      "\t'${2:}',",
+      "\tplugin_dir_path( __FILE__ ) . 'templates/'",
+      ");",
+      "if ( \\$template ) {",
+      "\tinclude \\$template;",
+      "}",
+      "$0"
+    ],
+    "description": "Locate template with custom path"
+  },
+  "WC Template: Override": {
+    "prefix": "wc:template:override",
+    "body": [
+      "/**",
+      " * Override by copying to: yourtheme/woocommerce/${1:single-product/add-to-cart/simple.php}",
+      " *",
+      " * @see https://woocommerce.com/document/template-structure/",
+      " */",
+      "$0"
+    ],
+    "description": "Override WC template in theme"
+  },
+  "WC Template: Part": {
+    "prefix": "wc:template:part",
+    "body": [
+      "wc_get_template_part( '${1:content}', '${2:product}' );",
+      "$0"
+    ],
+    "description": "Load WC template part"
+  },
+  "WC Template: Remove": {
+    "prefix": "wc:template:remove",
+    "body": [
+      "remove_action( 'woocommerce_${1:single_product_summary}', 'woocommerce_${2:template_single_title}', ${3:5} );",
+      "$0"
+    ],
+    "description": "Remove template hook callback"
+  },
+  "WC CRUD: Order Meta": {
+    "prefix": "wc:update:order_meta",
+    "body": [
+      "\\$order = wc_get_order( ${1:order_id} );",
+      "\\$order->update_meta_data( '${2:_custom_key}', ${3:'value'} );",
+      "\\$order->save();",
+      "$0"
+    ],
+    "description": "Update order meta data"
+  },
+  "WC CRUD: Product Meta": {
+    "prefix": "wc:update:product_meta",
+    "body": [
+      "\\$product = wc_get_product( ${1:product_id} );",
+      "\\$product->update_meta_data( '${2:_custom_key}', ${3:'value'} );",
+      "\\$product->save();",
+      "$0"
+    ],
+    "description": "Update product meta data"
+  },
+  "WC Security: Product": {
+    "prefix": "wc:validate:product",
+    "body": [
+      "\\$product_id = absint( \\$_${1:POST}['${2:product_id}'] ?? 0 );",
+      "\\$product    = wc_get_product( \\$product_id );",
+      "if ( ! \\$product ) {",
+      "\twp_send_json_error( array( 'message' => 'Invalid product.' ) );",
+      "}",
+      "if ( ! \\$product->is_purchasable() ) {",
+      "\twp_send_json_error( array( 'message' => 'Product not available.' ) );",
+      "}",
+      "if ( ! \\$product->is_in_stock() ) {",
+      "\twp_send_json_error( array( 'message' => 'Product out of stock.' ) );",
+      "}",
+      "$0"
+    ],
+    "description": "Validate product data"
+  },
+  "WC Wrap: Action": {
+    "prefix": "wc:wrap:action",
+    "body": [
+      "add_action( '${1:woocommerce_init}', function () {",
+      "\t$0",
+      "} );"
+    ],
+    "description": "Wrap selection in add_action"
+  },
+  "WC Wrap: Filter": {
+    "prefix": "wc:wrap:filter",
+    "body": [
+      "add_filter( '${1:woocommerce_product_get_price}', function ( \\$value ) {",
+      "\t$0",
+      "\treturn \\$value;",
+      "} );"
+    ],
+    "description": "Wrap selection in add_filter"
+  }
+}

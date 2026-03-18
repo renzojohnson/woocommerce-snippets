@@ -1,0 +1,10 @@
+.DS_Store
+*.swp
+.idea/
+.vscode/
+__pycache__/
+source-snippets/
+convert.py
+BLUEPRINT.md
+BLUEPRINT--*.md
+20260318-*.md
